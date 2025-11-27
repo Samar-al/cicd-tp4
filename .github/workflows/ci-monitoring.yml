@@ -1,0 +1,26 @@
+name: CI - Tests avec Allures et Monitoring
+on:
+  push:
+    branches: [samar]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test-and-report:
+    name: Tests + Allure Report
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Deps install
+        run: |
+              pip install --upgrade pip
+              pip install -r requirements.txt
+
+      
