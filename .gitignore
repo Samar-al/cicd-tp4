@@ -7,9 +7,7 @@ build/
 venv/
 
 # Test reports
-reports/
-allure-report/
-allure-results/
+
 
 # JMeter
 tests/jmeter/results.jtl

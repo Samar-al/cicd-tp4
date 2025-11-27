@@ -30,6 +30,22 @@ jobs:
         run: |
               npm install -g allure-commandline
               allure --version
-
-
+      - name: Execute tests and collect Allure
+        run: pytest tests/ -v --alluredir=reports
+        continue-on-error: true
+      - name: Génération des rapports Allure
+        if: always()  
+        run: allure generate reports --clean -o allure-report
+      - name: Upload Allure json report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: reports/
+          retention-days: 30
+      - name: Upload Allure html report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report
+          path: allure-report/
+          retention-days: 30    
       
