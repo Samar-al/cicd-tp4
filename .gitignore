@@ -1,0 +1,22 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Python
+venv/
+
+# Test reports
+reports/
+allure-report/
+allure-results/
+
+# JMeter
+tests/jmeter/results.jtl
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
