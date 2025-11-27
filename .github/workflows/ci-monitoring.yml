@@ -22,5 +22,14 @@ jobs:
         run: |
               pip install --upgrade pip
               pip install -r requirements.txt
+      - name: Install Nodejs
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 18
+      - name: Install Allure
+        run: |
+              npm install -g allure-commandline
+              allure --version
+
 
       
